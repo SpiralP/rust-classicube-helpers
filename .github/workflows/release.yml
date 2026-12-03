@@ -33,7 +33,7 @@ jobs:
           echo "version-metadata=$version_metadata" | tee -a "$GITHUB_OUTPUT"
 
   release:
-    uses: SpiralP/github-reusable-workflows/.github/workflows/release.yml@b3a751f4bd1378f5a68fbe7a8aac8cd8f9cb664c # main
+    uses: SpiralP/github-reusable-workflows/.github/workflows/release.yml@25687acacafde27cea2c0dc780b1ab4cbace2428 # main
     needs: get-version-metadata
     if: needs.get-version-metadata.outputs.version-metadata
     concurrency:
@@ -71,6 +71,6 @@ jobs:
       cancel-in-progress: false
     steps:
       - id: deploy
-        uses: SpiralP/github-reusable-workflows/.github/actions/deploy-pages-from-run@b3a751f4bd1378f5a68fbe7a8aac8cd8f9cb664c # main
+        uses: SpiralP/github-reusable-workflows/.github/actions/deploy-pages-from-run@25687acacafde27cea2c0dc780b1ab4cbace2428 # main
         with:
           run-id: ${{ needs.release.outputs.dispatched-run-id }}
